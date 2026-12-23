@@ -86,7 +86,7 @@ async function sendEmail(message: { subject: string; text: string; html: string 
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "Safe Spend Monitoring <info@gosafespend.com>", to: [to], ...message }),
+      body: JSON.stringify({ from: "SafeSpend Monitoring <info@gosafespend.com>", to: [to], ...message }),
     });
     if (!res.ok) return `Email provider answered ${res.status}`;
     return null;
@@ -141,7 +141,7 @@ const escapeHtml = (s: string) => s.replace(/[&<>]/g, (c) => (c === "&" ? "&amp;
 /** For the monitor's own failure: a plain email with no database involved. */
 export async function sendMonitorFailure(message: string): Promise<void> {
   const error = await sendEmail({
-    subject: "[Safe Spend] The monitor itself failed",
+    subject: "[SafeSpend] The monitor itself failed",
     text: `The monitoring check could not run:\n\n${message}\n\nUntil this is fixed, nothing is watching the system.`,
     html: `<p>The monitoring check could not run:</p><pre>${escapeHtml(message)}</pre><p>Until this is fixed, nothing is watching the system.</p>`,
   });

@@ -54,7 +54,7 @@ describe("renderEmail", () => {
     expect(r.ok && r.subject).toBe("Hello there");
     expect(r.ok && r.text).toContain("Open https://app.example.com today.");
     expect(r.ok && r.html).toContain('<a href="https://app.example.com"');
-    expect(r.ok && r.html).toContain("you have a Safe Spend account");
+    expect(r.ok && r.html).toContain("you have a SafeSpend account");
   });
 
   it("escapes anything that came from a person", () => {

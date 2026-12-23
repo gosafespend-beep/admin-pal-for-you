@@ -170,8 +170,8 @@ export function renderEmail(
   if (missing) return { ok: false, error: `No value for {{${missing}}}` };
 
   const footerText = tpl.audience === "marketing"
-    ? `You are getting this because you chose to receive emails from Safe Spend. Unsubscribe: ${opts.unsubscribeUrl}`
-    : "You are getting this email because you have a Safe Spend account.";
+    ? `You are getting this because you chose to receive emails from SafeSpend. Unsubscribe: ${opts.unsubscribeUrl}`
+    : "You are getting this email because you have a SafeSpend account.";
   const text = `${bodyText}\n\n--\n${footerText}`;
 
   const paragraphs = esc(bodyText).split(/\n{2,}/).map((p) =>
@@ -179,12 +179,12 @@ export function renderEmail(
       p.replace(/\n/g, "<br>").replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:#059669">${u}</a>`)
     }</p>`).join("");
   const footerHtml = tpl.audience === "marketing"
-    ? `You are getting this because you chose to receive emails from Safe Spend. <a href="${esc(opts.unsubscribeUrl!)}" style="color:#6B7280">Unsubscribe</a>`
+    ? `You are getting this because you chose to receive emails from SafeSpend. <a href="${esc(opts.unsubscribeUrl!)}" style="color:#6B7280">Unsubscribe</a>`
     : esc(footerText);
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f5f5;margin:0;padding:20px">
 <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden">
-<div style="background:#10B981;padding:18px 24px"><span style="color:#fff;font-size:18px;font-weight:600">Safe Spend</span></div>
+<div style="background:#10B981;padding:18px 24px"><span style="color:#fff;font-size:18px;font-weight:600">SafeSpend</span></div>
 <div style="padding:24px">${paragraphs}</div>
 <div style="background:#F9FAFB;padding:14px 24px;border-top:1px solid #E5E7EB;font-size:12px;color:#9CA3AF">${footerHtml}</div>
 </div></body></html>`;

@@ -40,7 +40,7 @@ export async function sendLifecycleMail(msg: MailInput): Promise<MailResult> {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: "Safe Spend <notifications@gosafespend.com>",
+        from: "SafeSpend <notifications@gosafespend.com>",
         reply_to: "info@gosafespend.com",
         to: [msg.to],
         subject: msg.subject,

@@ -173,8 +173,8 @@ export function composeEmail(
   const problems = notify.filter((n) => n.severity === "problem");
   const lead = problems[0] ?? notify[0];
   const subject = notify.length === 0
-    ? `[Safe Spend] Fixed: ${resolved[0]?.title ?? "an earlier problem"}`
-    : `[Safe Spend] ${problems.length > 0 ? "Problem" : "Warning"}: ${lead.title}${notify.length > 1 ? ` (+${notify.length - 1} more)` : ""}`;
+    ? `[SafeSpend] Fixed: ${resolved[0]?.title ?? "an earlier problem"}`
+    : `[SafeSpend] ${problems.length > 0 ? "Problem" : "Warning"}: ${lead.title}${notify.length > 1 ? ` (+${notify.length - 1} more)` : ""}`;
 
   const text = [
     ...notify.map((n) => `[${n.severity.toUpperCase()} · ${REASON[n.reason]}] ${n.title}\n${n.detail}`),
@@ -192,7 +192,7 @@ export function composeEmail(
     : "";
   const html = `
     <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:640px;margin:0 auto;padding:24px">
-      <h1 style="font-size:18px;margin:0 0 16px">Safe Spend monitor</h1>
+      <h1 style="font-size:18px;margin:0 0 16px">SafeSpend monitor</h1>
       ${notify.length ? `<table style="width:100%;border-collapse:collapse;font-size:14px">${rows}</table>` : ""}
       ${fixed}
       <p style="margin-top:24px"><a href="${esc(adminUrl)}/alerts" style="color:#2563eb">Open the alerts page</a></p>
