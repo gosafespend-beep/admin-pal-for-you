@@ -107,7 +107,7 @@ describe("composeEmail", () => {
   const n = [{ ...found(), reason: "new" as const }, { ...found({ fingerprint: "x", severity: "warning", title: "Slow <b>" }), reason: "reminder" as const }];
 
   it("leads with the worst problem and counts the rest", () => {
-    expect(composeEmail(n, [], "https://admin.example").subject).toBe("[Safe Spend] Problem: Credits out (+1 more)");
+    expect(composeEmail(n, [], "https://admin.example").subject).toBe("[SafeSpend] Problem: Credits out (+1 more)");
   });
 
   it("escapes anything that came from outside", () => {
@@ -119,7 +119,7 @@ describe("composeEmail", () => {
 
   it("can be a fixed-only message", () => {
     const m = composeEmail([], [{ title: "Credits out" }], "https://admin.example");
-    expect(m.subject).toBe("[Safe Spend] Fixed: Credits out");
+    expect(m.subject).toBe("[SafeSpend] Fixed: Credits out");
     expect(m.html).toContain("Fixed since the last email");
   });
 });
