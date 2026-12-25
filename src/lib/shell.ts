@@ -26,7 +26,7 @@ const TITLES: Array<[RegExp, string]> = [
   [/^\/settings/, "Settings"],
 ];
 
-export const APP_NAME = "Safe Spend Admin";
+export const APP_NAME = "SafeSpend Admin";
 
 /** The page name for a route, used for the browser tab title and for announcing a page change. */
 export function pageName(pathname: string): string {
