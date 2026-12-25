@@ -157,7 +157,7 @@ async function handlePost(req: Request, cors: Record<string, string>) {
     content: sanitizedContent,
     excerpt: body.excerpt || null,
     featured_image: body.featured_image || null,
-    author_name: body.author_name || 'Safe Spend Team',
+    author_name: body.author_name || 'SafeSpend Team',
     category: body.category || null,
     tags: body.tags || [],
     is_published,

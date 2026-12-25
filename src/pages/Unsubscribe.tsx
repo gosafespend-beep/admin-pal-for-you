@@ -28,10 +28,10 @@ export default function Unsubscribe() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-neutral-100 p-4">
       <div className="w-full max-w-md rounded-xl bg-white p-8 text-center shadow-sm">
-        <p className="mb-6 text-lg font-semibold text-emerald-600">Safe Spend</p>
+        <p className="mb-6 text-lg font-semibold text-emerald-600">SafeSpend</p>
         {state === "idle" || state === "working" ? (
           <>
-            <h1 className="mb-2 text-xl font-semibold text-neutral-900">Unsubscribe from Safe Spend emails?</h1>
+            <h1 className="mb-2 text-xl font-semibold text-neutral-900">Unsubscribe from SafeSpend emails?</h1>
             <p className="mb-6 text-sm text-neutral-600">
               You will stop getting tips and reminders from us. Emails about your own account, such as a trial ending, may still be sent.
             </p>

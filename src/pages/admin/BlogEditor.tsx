@@ -170,7 +170,7 @@ export default function BlogEditor() {
   const [category, setCategory] = useState("");
   const [tags, setTags] = useState("");
   const [featuredImage, setFeaturedImage] = useState("");
-  const [authorName, setAuthorName] = useState("Safe Spend Team");
+  const [authorName, setAuthorName] = useState("SafeSpend Team");
   const [metaTitle, setMetaTitle] = useState("");
   const [metaDescription, setMetaDescription] = useState("");
   const [readingTime, setReadingTime] = useState(1);
@@ -316,7 +316,7 @@ export default function BlogEditor() {
       const s = JSON.parse(saved);
       setTitle(s.title || ""); setSlug(s.slug || ""); setContent(s.content || "");
       setExcerpt(s.excerpt || ""); setCategory(s.category || ""); setTags(s.tags || "");
-      setFeaturedImage(s.featuredImage || ""); setAuthorName(s.authorName || "Safe Spend Team");
+      setFeaturedImage(s.featuredImage || ""); setAuthorName(s.authorName || "SafeSpend Team");
       setMetaTitle(s.metaTitle || ""); setMetaDescription(s.metaDescription || "");
       setFocusKeyword(s.focusKeyword || ""); setSecondaryKeywords(s.secondaryKeywords || "");
       setCanonicalUrl(s.canonicalUrl || "");

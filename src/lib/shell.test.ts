@@ -17,7 +17,7 @@ describe("pageName / documentTitle", () => {
     expect(pageName("/nope")).toBe("Page");
   });
   it("builds a tab title", () => {
-    expect(documentTitle("/alerts")).toBe("Alerts · Safe Spend Admin");
+    expect(documentTitle("/alerts")).toBe("Alerts · SafeSpend Admin");
   });
 });
 
